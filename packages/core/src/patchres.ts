@@ -84,6 +84,11 @@ function hasResolveGuard(row: PatchRow, pkg: string): boolean {
  * dsh 0.1.6-alpha.2: a bad bundle row aborts startup with `failed to apply
  * loader entry include`; verified against real bundles on 0.1.7-rc.2 and
  * 0.2.1-alpha.1: every bundle introduces its rows through one `insert`).
+ * From 0.2.3-alpha.3 on a bundle-inserted row resolves from the first bundle
+ * layer that declares the package, so the profile's own copy of the same name
+ * no longer shadows it; the row still fails exactly when no copy resolves
+ * (the alpha.2 upgrade guide's "bundle plugin rows load their bundle's
+ * package").
  * From 0.1.7 on an optional row's activation failure is skipped with a
  * warning, and an unresolvable row follows the version-aware severity for
  * non-required ids. Statically disabled rows are skipped; a row whose

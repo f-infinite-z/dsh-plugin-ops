@@ -9,12 +9,12 @@ const AGENT_TEAM = '@deepseek-ai/dsh-experimental-agent-team-profile'
 const RECOMMENDATIONS = '@deepseek-ai/dsh-personalized-recommendations'
 
 /**
- * The official `RETIRED_BUNDLES` set as shipped by dsh 0.2.3-alpha.2
+ * The official `RETIRED_BUNDLES` set as shipped by dsh 0.2.3-alpha.3
  * (`@deepseek-ai/dsh-official-bundles`, imported by app-boot's profile.ts).
  * Update this snapshot and {@link RETIRED_BUNDLE_VERSIONS} together when a
  * release retires another bundle; the contract test fails on drift.
  */
-const OFFICIAL_RETIRED_AT_ALPHA2: readonly string[] = [
+const OFFICIAL_RETIRED_AT_ALPHA3: readonly string[] = [
   '@deepseek-ai/dsh-experimental-schedule-bundle',
   '@deepseek-ai/dsh-experimental-agent-team-profile',
   '@deepseek-ai/dsh-personalized-recommendations',
@@ -36,12 +36,12 @@ async function scanWithRetired(fixture: HomeFixture, bundle: string = RETIRED) {
 }
 
 describe('official retired-bundle contract', () => {
-  it('matches the dsh 0.2.3-alpha.2 retired set', () => {
-    expect([...RETIRED_BUNDLES].sort()).toEqual([...OFFICIAL_RETIRED_AT_ALPHA2])
+  it('matches the dsh 0.2.3-alpha.3 retired set', () => {
+    expect([...RETIRED_BUNDLES].sort()).toEqual([...OFFICIAL_RETIRED_AT_ALPHA3])
   })
 
   it('gives every retired bundle a readable boundary at or after the earliest retirement', () => {
-    for (const name of OFFICIAL_RETIRED_AT_ALPHA2) {
+    for (const name of OFFICIAL_RETIRED_AT_ALPHA3) {
       const boundary = retiredBundleVersion(name)
       expect(boundary).not.toBeNull()
       expect(semver.gte(boundary!, RETIRED_BUNDLES_MIN_VERSION)).toBe(true)
@@ -115,3 +115,4 @@ describe('retired bundles', () => {
     }
   })
 })
+

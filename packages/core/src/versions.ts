@@ -98,6 +98,19 @@ export const KNOWN_VERSION_BOUNDARIES: readonly string[] = [
   // plugin-manager, requirement, and retired-bundle sources are byte-identical
   // to alpha.1.
   '0.2.3-alpha.2',
+  // alpha.3 completes the alpha.2 line: the packed tarball now carries the
+  // generated alpha.2 upgrade guides, the runtime moves to Cordis
+  // 4.2.0-alpha.2 / Loader 1.2.0-alpha.2 / Include 1.2.0-alpha.2 /
+  // schemastery 3.20.0-alpha.2, app-boot binds a bundle-inserted plugin row
+  // to the bundle that declares the package (the alpha.2 guide's
+  // "bundle plugin rows load their bundle's package"), plugin-manager adds
+  // plugin-reference installs and `approvedBuilds` on updates, and the
+  // official bundle lists gain three optional bundles plus the connector
+  // catalog. `RETIRED_BUNDLES`, the shipped profile templates, the boot
+  // tolerance/requirement rules, and the Node.js floor are unchanged from
+  // alpha.2, so the static pre-boot checks keep their 0.2.1-alpha.4+
+  // judgment.
+  '0.2.3-alpha.3',
 ]
 
 /** Newest known release; the `latest` reporting target. */

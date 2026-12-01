@@ -2,6 +2,49 @@
 
 All notable changes are tracked here.
 
+## 0.21.4 — 2026-12-01
+
+### dsh 0.2.3-alpha.3 adaptation: alpha.2 completion, bundle-row binding, official catalogs
+
+- **The known-release table learns `0.2.3-alpha.3`.** The npm `alpha` channel
+  moved to it on 2026-11-28 while `latest`/`next` stay at `0.2.2-rc.5`;
+  `check --freshness` reports fresh again and `preview`, the compatibility
+  matrix, and rule 8 judge alpha.3.
+- **alpha.3 completes the alpha.2 line rather than changing boot semantics.**
+  The packed tarball now carries the generated `v0.2.3-alpha.2` upgrade
+  guides, the runtime line moves to Cordis 4.2.0-alpha.2 / Loader
+  1.2.0-alpha.2 / Include 1.2.0-alpha.2 / schemastery 3.20.0-alpha.2, and the
+  CLI fixes the config-dump argument checks and returns `{ mode: 'exit' }`
+  instead of calling `process.exit` after `--version`/`--help` usage errors.
+- **Bundle-inserted rows now load their bundle's package.** `app-boot` builds
+  a `bundlePlugins` table: the first bundle layer that inserts a row for a
+  package and declares it as its own dependency owns that package's rows, and
+  a later bundle that reaches a different copy warns at startup. The rows
+  still resolve (or fail) exactly as rule 5 judges them, so the severity
+  contract is unchanged; the rule's narrative now cites the alpha.3 binding.
+- **`plugin-manager` adds plugin-reference installs and update build
+  approvals.** `installPluginReference` resolves `name@version`-style
+  references, `updateBundle` accepts optional `approvedBuilds` (saved before
+  the old version is removed), `unsupported-platform` errors carry the
+  supported platform list, and `listBundles` reads a single name without
+  walking the whole inventory. All additions are optional fields or new
+  methods, so the adapted-install path keeps working against older managers.
+- **Official bundle lists grow without retiring anything.** The optional list
+  adds `@deepseek-ai/dsh-office-frame-forwarding-bundle`,
+  `@deepseek-ai/dsh-read-aloud-bundle`, and
+  `@deepseek-ai/dsh-client-ui-connectors`; a new `CONNECTOR_BUNDLES` catalog
+  lists the seven connector bundles (Feishu, WeCom, DingTalk, Tencent
+  Meeting, Notion, Tencent Docs, Linear), and `DESKTOP_ONLY_BUNDLES` marks the
+  Office frame-forwarding cards. `RETIRED_BUNDLES` (schedule, agent-team
+  profile, personalized recommendations), the shipped profile templates, and
+  `dsh-base`/`dsh-home-paths`/`dsh-launch-environment` are unchanged.
+- **Verification:** typecheck passes; core, bundle, and cli suites pass; build
+  succeeds; `selftest` 6/6; `check --freshness` reports
+  `covers <= 0.2.3-alpha.3` fresh. The global dsh is upgraded to
+  `0.2.3-alpha.3` on Node.js 24.22.3 and the real web profile boots with the
+  adapted bundle; `preview --profile web` targets alpha.3 with no plugin
+  skipped.
+
 ## 0.21.3 — 2026-11-25
 
 ### dsh 0.2.3-alpha.1 / alpha.2 adaptation: runtime-auth channel, Node floor, retired set

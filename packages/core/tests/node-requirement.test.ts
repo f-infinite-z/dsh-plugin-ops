@@ -10,6 +10,7 @@ describe('dshNodeRequirement', () => {
 
   it('reports the undici security floor from 0.2.3-alpha.2 on', () => {
     expect(dshNodeRequirement('0.2.3-alpha.2')).toBe('^24.22.3 || >=26.13.1')
+    expect(dshNodeRequirement('0.2.3-alpha.3')).toBe('^24.22.3 || >=26.13.1')
     expect(dshNodeRequirement('0.2.3')).toBe('^24.22.3 || >=26.13.1')
     expect(dshNodeRequirement('0.3.0')).toBe('^24.22.3 || >=26.13.1')
   })

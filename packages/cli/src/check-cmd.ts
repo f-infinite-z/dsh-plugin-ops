@@ -38,9 +38,9 @@ export interface CheckEnvironment {
 
 /**
  * Compare the running Node.js with the requirement the installed dsh release
- * declares. A dsh upgrade can raise the floor (0.2.3-alpha.2 requires
- * ^24.22.3 || >=26.13.1), and the launcher then refuses to start, so the
- * check reports the gap before the next boot.
+ * declares. A dsh upgrade can raise the floor (0.2.3-alpha.2 and later,
+ * including alpha.3, require ^24.22.3 || >=26.13.1), and the launcher then
+ * refuses to start, so the check reports the gap before the next boot.
  * @param dshVersion - npm-installed dsh version, or null when unknown.
  * @param nodeVersion - running Node.js version (`process.version`-shaped).
  */
