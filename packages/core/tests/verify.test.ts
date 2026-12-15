@@ -378,11 +378,23 @@ describe('verifyPluginPackage', () => {
 
   it('accepts an engines.dsh range covering every modern release and notes the legacy gap (V10)', () => {
     const manifest = JSON.parse(GOOD_FILES['package.json']!) as Record<string, unknown>
-    manifest.engines = { dsh: '>=0.2.1-alpha.4 <0.3.0' }
+    manifest.engines = { dsh: '>=0.2.1-alpha.4 <0.4.0' }
     withPkg({ ...GOOD_FILES, 'package.json': JSON.stringify(manifest) }, (dir) => {
       const report = verifyPluginPackage(dir)
       expect(report.findings.filter((f) => f.ruleId === 'requirement-contract' && f.severity !== 'info')).toEqual([])
       expect(report.findings.some((f) => f.ruleId === 'requirement-contract' && f.severity === 'info')).toBe(true)
+    })
+  })
+
+  it('warns when engines.dsh excludes the 0.3.0 line (V10)', () => {
+    const manifest = JSON.parse(GOOD_FILES['package.json']!) as Record<string, unknown>
+    manifest.engines = { dsh: '>=0.2.1-alpha.4 <0.3.0-alpha.1' }
+    withPkg({ ...GOOD_FILES, 'package.json': JSON.stringify(manifest) }, (dir) => {
+      const report = verifyPluginPackage(dir)
+      const finding = report.findings.find((f) => f.ruleId === 'requirement-contract' && f.severity === 'warn')
+      expect(finding).toBeDefined()
+      expect(finding?.message).toContain('0.3.0-alpha.1')
+      expect(finding?.message).toContain('0.3.0-rc.2')
     })
   })
 

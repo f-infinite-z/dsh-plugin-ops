@@ -8,7 +8,9 @@ import semver from 'semver'
  *
  * The upstream set lives in `@deepseek-ai/dsh-official-bundles`
  * (`RETIRED_BUNDLES`, imported by app-boot's `profile.ts`); keep this list in
- * sync when a release retires another bundle.
+ * sync when a release retires another bundle. A bundle a release removes
+ * through a startup migration instead of that set lives in
+ * {@link MIGRATED_BUNDLE_VERSIONS}.
  */
 export const RETIRED_BUNDLE_VERSIONS: Readonly<Record<string, string>> = Object.freeze({
   // Web mounts Schedule itself since 0.2.1-alpha.1; the Automation tasks
@@ -20,10 +22,28 @@ export const RETIRED_BUNDLE_VERSIONS: Readonly<Record<string, string>> = Object.
   // 0.2.3-alpha.1 retires the recommendations bundle: the Web composition
   // mounts the action-card and recommendation rows itself.
   '@deepseek-ai/dsh-personalized-recommendations': '0.2.3-alpha.1',
+  // 0.3.0-alpha.1 retires the DeepSeek chat import bundle: the Web
+  // composition mounts its `deepseek-chat-import` row itself.
+  '@deepseek-ai/dsh-deepseek-chat-import': '0.3.0-alpha.1',
 })
 
 /** Every bundle an official release retired (at or after {@link RETIRED_BUNDLES_MIN_VERSION}). */
 export const RETIRED_BUNDLES: ReadonlySet<string> = new Set(Object.keys(RETIRED_BUNDLE_VERSIONS))
+
+/**
+ * Bundles a release removes from a profile through a dedicated startup
+ * migration rather than through `@deepseek-ai/dsh-official-bundles`'
+ * `RETIRED_BUNDLES` set, mapped to the first launcher release that migrates
+ * them while loading the profile and rewrites `package.json`, so a leftover
+ * selection still heals on the next start.
+ */
+export const MIGRATED_BUNDLE_VERSIONS: Readonly<Record<string, string>> = Object.freeze({
+  // 0.3.0-rc.2 turns Computer Use into a built-in plugin setting: app-boot's
+  // `migrateCuaBundle` removes the bundle from `dsh.profile.bundles` and
+  // `dependencies` and writes the `ui-cua` setting (plus the cua rows for a
+  // custom profile without the Web composition) while loading the profile.
+  '@deepseek-ai/dsh-cua-bundle': '0.3.0-rc.2',
+})
 
 /**
  * The earliest release whose launcher drops retired bundles from profile
@@ -34,13 +54,14 @@ export const RETIRED_BUNDLES: ReadonlySet<string> = new Set(Object.keys(RETIRED_
 export const RETIRED_BUNDLES_MIN_VERSION = '0.2.1-alpha.1'
 
 /**
- * The first launcher release that retires `name`, or null when no release
+ * The first launcher release that retires `name` (through the official
+ * `RETIRED_BUNDLES` set or a startup migration), or null when no release
  * retires it.
  * @param name - bundle package name from `dsh.profile.bundles`.
  * @returns the retiring release, or null.
  */
 export function retiredBundleVersion(name: string): string | null {
-  return RETIRED_BUNDLE_VERSIONS[name] ?? null
+  return RETIRED_BUNDLE_VERSIONS[name] ?? MIGRATED_BUNDLE_VERSIONS[name] ?? null
 }
 
 /**

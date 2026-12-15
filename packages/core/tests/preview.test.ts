@@ -96,6 +96,24 @@ describe('preview: verdicts', () => {
     }
   })
 
+  it('reports the migration-retired Computer Use bundle as retired at 0.3.0-rc.2', async () => {
+    const fixture = makeHome()
+    try {
+      writeProfile(fixture.paths, {
+        dependencies: { '@deepseek-ai/dsh-cua-bundle': '^0.3.0' },
+        bundles: ['@deepseek-ai/dsh-cua-bundle'],
+      })
+      writeBundle(fixture, '@deepseek-ai/dsh-cua-bundle', '0.3.0', {})
+      const atRc2 = await buildPreviewReport({ paths: fixture.paths, profileName: 'web', target: '0.3.0-rc.2', dshVersion: null })
+      expect(atRc2.entries[0]!.verdict).toBe('retired')
+      expect(atRc2.entries[0]!.detail).toContain('0.3.0-rc.2')
+      const atRc1 = await buildPreviewReport({ paths: fixture.paths, profileName: 'web', target: '0.3.0-rc.1', dshVersion: null })
+      expect(atRc1.entries.find((entry) => entry.name === '@deepseek-ai/dsh-cua-bundle')).toBeUndefined()
+    } finally {
+      fixture.dispose()
+    }
+  })
+
   it('treats an active exemption covering the target as exempted', async () => {
     const fixture = makeHome()
     try {

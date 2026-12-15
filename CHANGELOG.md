@@ -2,6 +2,68 @@
 
 All notable changes are tracked here.
 
+## 0.21.5 — 2026-12-15
+
+### dsh 0.3.0-rc.2 adaptation: the 0.3.0 rc line, retired and migrated bundles
+
+- **The known-release table learns `0.2.3-alpha.4`, `0.3.0-alpha.1`,
+  `0.3.0-rc.1`, and `0.3.0-rc.2`.** The npm `alpha` channel carried
+  `0.2.3-alpha.4` (2026-12-05) and `0.3.0-alpha.1` (2026-12-11), then `next`
+  and `latest` moved to `0.3.0-rc.2` (2026-12-14; rc.1 on 2026-12-12).
+  `check --freshness` reports fresh again and `preview`, the compatibility
+  matrix, and rule 8 judge rc.2.
+- **`0.2.3-alpha.4` advances the runtime line without changing boot
+  semantics.** Cordis 4.2.0-alpha.3 / Loader 1.2.0-alpha.3 / Include
+  1.2.0-alpha.3 / schemastery 3.20.0-alpha.3, failure stacks written before
+  the fail-loud summary line, dsh-base's session row swapped to
+  `dsh-session-store` plus `session-data-persisted`, client-module `provides`
+  registration, and new optional bundles. The verified boot, plugin-manager,
+  requirement, and retired-bundle sources are unchanged from alpha.3.
+- **`0.3.0-alpha.1` opens the 0.3.0 line.** The Web composition mounts the
+  DeepSeek chat import row itself, retiring `@deepseek-ai/dsh-deepseek-chat-import`;
+  the shipped templates add `sdk-preset`; dsh-base adds
+  `working-directory-context` and drops declarative agent config from
+  `dsh-agent-loop`; `dsh-client-ui-environment` becomes
+  `dsh-client-ui-exec-host`; host-authentication-token adds browser login
+  management and logout providers.
+- **`0.3.0-rc.1` closes the line on stable runtimes.** Cordis 4.2.0 / Loader
+  1.2.0 / Include 1.2.0 / schemastery 3.20.0, and the experimental
+  `@deepseek-ai/dsh-client-ui-rewind` is removed outright (not a
+  RETIRED_BUNDLES entry: a profile that still selects it fails to load, which
+  the scan reports as an unresolvable bundle).
+- **`0.3.0-rc.2` retires Computer Use through a startup migration.** app-boot's
+  `migrateCuaBundle` removes `@deepseek-ai/dsh-cua-bundle` from a profile's
+  bundles and dependencies and writes the built-in `ui-cua` setting (plus the
+  cua rows for a custom profile without the Web composition) while loading it;
+  the shipped templates gain `cua-mcp` and `dsh-web-app` ships `cua.patch.yml`.
+  `RETIRED_BUNDLES` itself is unchanged from rc.1.
+- **dsh-plugin-ops answers in kind.** The retired table gains
+  `@deepseek-ai/dsh-deepseek-chat-import` (`0.3.0-alpha.1`), and a new
+  `MIGRATED_BUNDLE_VERSIONS` table records `@deepseek-ai/dsh-cua-bundle`
+  (`0.3.0-rc.2`); `retiredBundleVersion` and `isRetiredBundle` resolve both, so
+  a leftover selection is reported at info as self-healing on the next start
+  instead of blocking the gate, and `preview` marks it retired at the target.
+  The official contract snapshot now matches the rc.2 `RETIRED_BUNDLES` set
+  (schedule, agent-team profile, personalized recommendations, DeepSeek chat
+  import). The static pre-boot checks keep their 0.2.1-alpha.4+ judgment and
+  the Node.js floor (`^24.22.3 || >=26.13.1`, unchanged through rc.2).
+- **Runtime contracts kept compatible.** The `/dsh-ops` route, the auth guard
+  (official `webserver/authorize` channel), `tools.register`, the plugin-manager
+  methods used by adapt, and the client slots contracts are unchanged in
+  0.3.0-rc.2, so the bundle required no runtime change. The `verify` V11
+  platform note is verified against the rc.2 sources, and the author-side
+  requirement check still covers all known boundaries.
+- **Verification:** typecheck passes; core 329 + bundle 50 + cli 40 (1
+  POSIX-only test skipped) = 419 tests; build succeeds; `selftest` 6/6;
+  `check --freshness` (npmmirror) reports `covers <= 0.3.0-rc.2; registry
+  newest 0.3.0-rc.2` fresh. The global dsh was upgraded to `0.3.0-rc.2` on
+  Node.js 24.22.3, and an isolated web profile booted with the adapted bundle:
+  the entry URL issued a cookie, `/dsh-ops/api/info` answered 401 without it
+  and 200 with `opsVersion: 0.21.5` after the token exchange, and the scan and
+  sandbox routes answered. On the real web profile `preview` now targets
+  rc.2 and flags the two third-party plugins whose ranges stop before 0.3.0
+  (`dsh-lsp-actions@0.5.12`, `dsh-mcp-connector@0.2.75`) before the next boot.
+
 ## 0.21.4 — 2026-12-01
 
 ### dsh 0.2.3-alpha.3 adaptation: alpha.2 completion, bundle-row binding, official catalogs

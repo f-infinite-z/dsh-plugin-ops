@@ -111,6 +111,39 @@ export const KNOWN_VERSION_BOUNDARIES: readonly string[] = [
   // alpha.2, so the static pre-boot checks keep their 0.2.1-alpha.4+
   // judgment.
   '0.2.3-alpha.3',
+  // alpha.4 advances the runtime line one prerelease (Cordis 4.2.0-alpha.3 /
+  // Loader 1.2.0-alpha.3 / Include 1.2.0-alpha.3 / schemastery
+  // 3.20.0-alpha.3), writes failure stacks before the fail-loud summary line,
+  // swaps dsh-base's session row for dsh-session-store plus
+  // session-data-persisted, teaches client modules `provides`, and extends the
+  // optional bundle catalog. The verified boot, plugin-manager, requirement,
+  // and retired-bundle sources are unchanged from alpha.3.
+  '0.2.3-alpha.4',
+  // 0.3.0-alpha.1 opens the next alpha line: the Web composition mounts the
+  // DeepSeek chat import row itself (the `deepseek-chat-import` bundle
+  // retires), the shipped templates add sdk-preset, dsh-base adds
+  // working-directory-context and drops declarative agent config from
+  // dsh-agent-loop, dsh-client-ui-environment becomes dsh-client-ui-exec-host,
+  // and host-authentication-token gains browser login management and logout
+  // providers. The boot tolerance and engines.dsh-first requirement semantics
+  // stay those of 0.2.1-alpha.4+, with the new retirement boundary.
+  '0.3.0-alpha.1',
+  // rc.1 closes the 0.3.0 runtime line on stable releases (Cordis 4.2.0 /
+  // Loader 1.2.0 / Include 1.2.0 / schemastery 3.20.0), removes the
+  // experimental `@deepseek-ai/dsh-client-ui-rewind` bundle outright (not a
+  // RETIRED_BUNDLES entry: a profile that still selects it fails to load) and
+  // recategorizes the official bundle lists. Boot, plugin-manager,
+  // requirement, and retirement semantics are unchanged from 0.3.0-alpha.1.
+  '0.3.0-rc.1',
+  // rc.2 retires Computer Use through a startup migration: app-boot's
+  // `migrateCuaBundle` removes `@deepseek-ai/dsh-cua-bundle` from a profile's
+  // bundles and dependencies and writes the built-in `ui-cua` setting (plus
+  // the cua rows for a custom profile without the Web composition) while
+  // loading it; the shipped templates gain cua-mcp. Boot tolerance,
+  // engines.dsh-first requirements, and the RETIRED_BUNDLES list itself are
+  // unchanged from rc.1, so the static pre-boot checks keep their
+  // 0.2.1-alpha.4+ judgment plus the migration boundary.
+  '0.3.0-rc.2',
 ]
 
 /** Newest known release; the `latest` reporting target. */

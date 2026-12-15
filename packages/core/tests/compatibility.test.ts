@@ -351,6 +351,50 @@ describe('unmetDshRequirements', () => {
     }, '0.2.3-alpha.3')).toEqual({ 'engines.dsh': '0.2.3-alpha.2' })
   })
 
+  it('applies the same requirement rules on dsh 0.2.3-alpha.4', () => {
+    expect(unmetDshRequirements({
+      engines: { dsh: '>=0.2.1-alpha.4 <0.4.0' },
+      peerDependencies: { '@deepseek-ai/dsh': '^0.1.7' },
+    }, '0.2.3-alpha.4')).toBeNull()
+    expect(unmetDshRequirements({
+      engines: { dsh: '0.2.3-alpha.3' },
+      peerDependencies: { '@deepseek-ai/dsh': '^0.1.5' },
+    }, '0.2.3-alpha.4')).toEqual({ 'engines.dsh': '0.2.3-alpha.3' })
+  })
+
+  it('applies the same requirement rules on dsh 0.3.0-alpha.1', () => {
+    expect(unmetDshRequirements({
+      engines: { dsh: '>=0.2.1-alpha.4 <0.4.0' },
+      peerDependencies: { '@deepseek-ai/dsh': '^0.1.7' },
+    }, '0.3.0-alpha.1')).toBeNull()
+    expect(unmetDshRequirements({
+      engines: { dsh: '0.2.3-alpha.4' },
+      peerDependencies: { '@deepseek-ai/dsh': '^0.1.5' },
+    }, '0.3.0-alpha.1')).toEqual({ 'engines.dsh': '0.2.3-alpha.4' })
+  })
+
+  it('applies the same requirement rules on dsh 0.3.0-rc.1', () => {
+    expect(unmetDshRequirements({
+      engines: { dsh: '>=0.2.1-alpha.4 <0.4.0' },
+      peerDependencies: { '@deepseek-ai/dsh': '^0.1.7' },
+    }, '0.3.0-rc.1')).toBeNull()
+    expect(unmetDshRequirements({
+      engines: { dsh: '0.3.0-alpha.1' },
+      peerDependencies: { '@deepseek-ai/dsh': '^0.1.5' },
+    }, '0.3.0-rc.1')).toEqual({ 'engines.dsh': '0.3.0-alpha.1' })
+  })
+
+  it('applies the same requirement rules on dsh 0.3.0-rc.2', () => {
+    expect(unmetDshRequirements({
+      engines: { dsh: '>=0.2.1-alpha.4 <0.4.0' },
+      peerDependencies: { '@deepseek-ai/dsh': '^0.1.7' },
+    }, '0.3.0-rc.2')).toBeNull()
+    expect(unmetDshRequirements({
+      engines: { dsh: '0.3.0-rc.1' },
+      peerDependencies: { '@deepseek-ai/dsh': '^0.1.5' },
+    }, '0.3.0-rc.2')).toEqual({ 'engines.dsh': '0.3.0-rc.1' })
+  })
+
   it('ignores engines.dsh before 0.2.1-alpha.4', () => {
     expect(unmetDshRequirements({
       engines: { dsh: '>=9.0.0' },

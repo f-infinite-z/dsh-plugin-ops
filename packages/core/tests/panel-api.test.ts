@@ -39,7 +39,7 @@ describe('panel api: scan version view', () => {
     const fixture = makeHome()
     try {
       writeProfile(fixture.paths, { dependencies: { 'pkg-a': '^1.0.0' }, bundles: ['pkg-a'] })
-      writeBundle(fixture, 'pkg-a', '1.0.1', '^0.2.0')
+      writeBundle(fixture, 'pkg-a', '1.0.1', '>=0.1.5-rc.2')
       writeLockfile(fixture.paths, { 'pkg-a': '1.0.1' })
       const res = await handlePanelApi('GET', new URL('http://127.0.0.1:8912/api/scan?profile=web'), { paths: fixture.paths, config: { versionView: 'latest' } })
       expect(res.status).toBe(200)
